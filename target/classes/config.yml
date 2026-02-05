@@ -1,0 +1,74 @@
+proximity:
+  full_fidelity_radius_blocks: 48
+  soft_fidelity_radius_blocks: 96
+  transition_scan_per_tick: 200
+  max_active_mobs_near_players: 300  # total VANILLA mobs near any player; rest SLEEP; interact to wake
+
+items:
+  enabled: true
+  # Per-section density thresholds used by the circuit breaker. These now also
+  # drive mob-density protection: high counts in a 16x16x16 region push that
+  # region into DEGRADED/EMERGENCY, causing more mobs there to be put to SLEEP.
+  section_soft_cap: 200
+  section_hard_cap: 400
+  max_visible_stacks_per_site: 4
+  max_visible_entities_per_section: 16
+  drip_feed_rate_items_per_tick: 128
+  max_sites_per_tick: 8  # cap drop sites processed per tick to avoid server freezes
+  persist_interval_seconds: 60
+
+budgets:
+  trace_per_section_per_tick: 200
+  collision_per_section_per_tick: 200
+  ai_per_section_per_tick: 100
+  path_per_section_per_tick: 100
+  commit_updates_per_tick: 5000
+  commit_updates_per_section_per_tick: 500
+  visible_item_entities_per_section: 16
+
+circuit_breaker:
+  degraded_visible_factor: 0.5
+  emergency_visible_stacks: 1
+
+harvest:
+  enabled: true
+  max_blocks_per_trigger: 500
+  radius_blocks: 6
+  replant_mode: "AGE_0"
+  tool_material: "DIAMOND_HOE"
+
+lanes:
+  enabled: true
+  scan_radius_blocks: 1
+  max_length_blocks: 128
+  speed_blocks_per_tick: 0.4
+  occupancy_spacing_ticks: 5
+  recache_on_dirty: true
+  allow_junctions: true
+  junction_routing: "STRAIGHT_FIRST" # STRAIGHT_FIRST | BRANCH_FIRST
+
+ballistic:
+  enabled: true
+  max_horizon_ticks: 120
+  gravity_per_tick: 0.05
+  use_raytrace: true
+  collision_damage_multiplier: 1.0
+
+planner:
+  worker_threads: 2
+
+metrics:
+  log_interval_seconds: 10
+
+safety:
+  emergency_freeze_radius_sections: 2
+
+# Put all mobs under domain system for stability: far = SLEEP (AI off), near = VANILLA.
+# Only add types here if they break when slept or must always run (e.g. technical entities).
+sleep:
+  enabled: true
+  check_interval_ticks: 40
+  exclude_entities: []  # empty = all mobs eligible for sleep when far from players
+
+virtual_items:
+  site_key_granularity: "BLOCK" # BLOCK | CELL2 | CELL4
